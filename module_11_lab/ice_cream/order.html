@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Micheal Hudson | CS1080A | Module 11 Lab: Ice Cream Order Form -->
+  <title>Ice Cream Order Form</title>
+</head>
+<body>
+  <h1>🍦 Build Your Ice Cream Order</h1>
+
+  <form id="orderForm" action="confirmation.html" method="get">
+
+    <!-- Name: HTML5 required + pattern (letters, spaces, apostrophes, hyphens) -->
+    <p>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required
+             minlength="2" maxlength="30"
+             pattern="[A-Za-z][A-Za-z '\-]*"
+             title="Letters only (spaces, apostrophes and hyphens are OK), 2-30 characters">
+    </p>
+
+    <!-- Flavor: required dropdown, empty first option forces a choice -->
+    <p>
+      <label for="flavor">Flavor:</label>
+      <select id="flavor" name="flavor" required>
+        <option value="">-- Choose --</option>
+        <option value="Vanilla">Vanilla</option>
+        <option value="Chocolate">Chocolate</option>
+        <option value="Strawberry">Strawberry</option>
+        <option value="Mint Chocolate Chip">Mint Chocolate Chip</option>
+        <option value="Cookie Dough">Cookie Dough</option>
+        <option value="Mango Sorbet">Mango Sorbet</option>
+      </select>
+    </p>
+    <br>
+
+    <!-- Container: radio buttons (required on one radio covers the group) -->
+    <p>Container:</p>
+    <p>
+      <input type="radio" id="cup" name="container" value="Cup" required>
+      <label for="cup">Cup</label>
+      <input type="radio" id="cone" name="container" value="Cone">
+      <label for="cone">Cone</label>
+    </p>
+    <br>
+
+    <!-- Toppings: checkboxes (optional, pick any) -->
+    <p>Toppings:</p>
+    <p>
+      <input type="checkbox" id="sprinkles" name="toppings" value="Sprinkles">
+      <label for="sprinkles">Sprinkles</label>
+      <input type="checkbox" id="chips" name="toppings" value="Chocolate Chips">
+      <label for="chips">Chocolate Chips</label>
+    </p>
+
+    <!-- Special instructions: optional, capped at 150 characters -->
+    <label for="instructions">Special Instructions:</label><br>
+    <textarea id="instructions" name="instructions" maxlength="150"></textarea>
+
+    <p><button type="submit" id="submitBtn">Submit Order</button></p>
+  </form>
+
+  <script>
+    const form = document.getElementById("orderForm");
+    const nameInput = document.getElementById("name");
+    const flavorSelect = document.getElementById("flavor");
+    const instructions = document.getElementById("instructions");
+    const submitBtn = document.getElementById("submitBtn");
+
+    // Custom messages for the browser's HTML5 validation bubbles
+    nameInput.addEventListener("invalid", function () {
+      if (nameInput.validity.valueMissing) {
+        nameInput.setCustomValidity("Please tell us your name so we know whose ice cream it is!");
+      } else if (nameInput.validity.patternMismatch) {
+        nameInput.setCustomValidity("Names can only use letters, spaces, apostrophes and hyphens.");
+      } else if (nameInput.validity.tooShort) {
+        nameInput.setCustomValidity("Your name should be at least 2 characters.");
+      }
+    });
+    nameInput.addEventListener("input", function () { nameInput.setCustomValidity(""); });
+
+    flavorSelect.addEventListener("invalid", function () {
+      flavorSelect.setCustomValidity("Pick a flavor!");
+    });
+    flavorSelect.addEventListener("change", function () { flavorSelect.setCustomValidity(""); });
+
+    // Runs BEFORE the browser's HTML5 check, so the user gets a friendly alert
+    // for the most important missing fields.
+    submitBtn.addEventListener("click", function () {
+      if (nameInput.value.trim() === "") {
+        alert("Oops! Please enter your name before ordering.");
+      } else if (flavorSelect.value === "") {
+        alert("Oops! Please choose a flavor before ordering.");
+      }
+    });
+
+    // Runs only after HTML5 validation passes. Extra JS rules live here.
+    form.addEventListener("submit", function (event) {
+      event.preventDefault(); // we redirect ourselves after saving to localStorage
+
+      const name = nameInput.value.trim();
+      const flavor = flavorSelect.value;
+      const containerChoice = form.querySelector('input[name="container"]:checked');
+      const toppingBoxes = form.querySelectorAll('input[name="toppings"]:checked');
+
+      // JS-only checks (things HTML5 can't easily do)
+      if (name.length < 2) {
+        alert("Your name needs at least 2 real letters (not just spaces).");
+        nameInput.focus();
+        return;
+      }
+      if (!flavor) {
+        alert("Please choose a flavor.");
+        flavorSelect.focus();
+        return;
+      }
+      if (!containerChoice) {
+        alert("Please choose a cup or a cone.");
+        return;
+      }
+
+      // Build the order and save it in localStorage
+      const order = {
+        name: name,
+        flavor: flavor,
+        container: containerChoice.value,
+        toppings: Array.from(toppingBoxes).map(function (box) { return box.value; }),
+        instructions: instructions.value.trim(),
+        orderedAt: new Date().toLocaleString()
+      };
+      localStorage.setItem("iceCreamOrder", JSON.stringify(order));
+
+      // Go to the confirmation page
+      window.location.href = "confirmation.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Micheal Hudson | CS1080A | Module 11 Lab: Ice Cream Order Confirmation -->
+  <title>Order Confirmation</title>
+  <style>
+    #flavorImage { width: 90px; height: 120px; }
+    /* Hide the buttons on the printout */
+    @media print { .buttons { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🍦 Order Confirmed!</h1>
+
+    <!-- Image is drawn as an SVG with colors based on the chosen flavor -->
+    <div id="imageHolder"></div>
+
+    <h2 id="message">Loading your order...</h2>
+
+    <table id="details" border="1" cellpadding="6" hidden>
+      <tr><th>Name</th><td id="dName"></td></tr>
+      <tr><th>Flavor</th><td id="dFlavor"></td></tr>
+      <tr><th>Container</th><td id="dContainer"></td></tr>
+      <tr><th>Toppings</th><td id="dToppings"></td></tr>
+      <tr><th>Special Instructions</th><td id="dInstructions"></td></tr>
+      <tr><th>Ordered At</th><td id="dTime"></td></tr>
+    </table>
+
+    <p class="buttons">
+      <button type="button" id="printBtn">Print your order</button>
+      <a href="order.html">Order another</a>
+    </p>
+  </main>
+
+  <script>
+    // Scoop colors for each flavor (used to draw the flavor image)
+    const flavorColors = {
+      "Vanilla":             { scoop: "#fff3c4", dots: null },
+      "Chocolate":           { scoop: "#7b4a2d", dots: null },
+      "Strawberry":          { scoop: "#ff9ebb", dots: "#e0315b" },
+      "Mint Chocolate Chip": { scoop: "#b8f2d6", dots: "#4a2c1a" },
+      "Cookie Dough":        { scoop: "#f5e6c8", dots: "#8a5a32" },
+      "Mango Sorbet":        { scoop: "#ffb347", dots: null }
+    };
+
+    // Builds a small SVG picture: a scoop on a cone or in a cup
+    function makeFlavorImage(flavor, container) {
+      const colors = flavorColors[flavor] || { scoop: "#ddd", dots: null };
+      let dots = "";
+      if (colors.dots) {
+        dots =
+          '<circle cx="48" cy="45" r="3" fill="' + colors.dots + '"/>' +
+          '<circle cx="70" cy="38" r="3" fill="' + colors.dots + '"/>' +
+          '<circle cx="62" cy="58" r="3" fill="' + colors.dots + '"/>' +
+          '<circle cx="80" cy="55" r="3" fill="' + colors.dots + '"/>';
+      }
+      let base;
+      if (container === "Cone") {
+        base = '<polygon points="30,70 90,70 60,155" fill="#e0a85a" stroke="#b07a35" stroke-width="2"/>' +
+               '<line x1="40" y1="85" x2="75" y2="115" stroke="#b07a35"/>' +
+               '<line x1="80" y1="85" x2="45" y2="115" stroke="#b07a35"/>';
+      } else {
+        base = '<path d="M25,72 L95,72 L85,140 L35,140 Z" fill="#74c0fc" stroke="#339af0" stroke-width="2"/>' +
+               '<rect x="25" y="68" width="70" height="8" rx="3" fill="#339af0"/>';
+      }
+      const scoop = '<circle cx="60" cy="50" r="32" fill="' + colors.scoop +
+                    '" stroke="rgba(0,0,0,0.15)" stroke-width="2"/>';
+      return '<svg id="flavorImage" viewBox="0 0 120 160" role="img" aria-label="' +
+             flavor + ' ice cream in a ' + container.toLowerCase() + '">' +
+             base + scoop + dots + '</svg>';
+    }
+
+    // Read the order that order.html saved
+    const saved = localStorage.getItem("iceCreamOrder");
+    const message = document.getElementById("message");
+
+    if (!saved) {
+      message.textContent = "We couldn't find an order. Please place one first!";
+    } else {
+      const order = JSON.parse(saved);
+
+      // Personalized message (textContent keeps user input from being run as HTML)
+      message.textContent = "Thank you, " + order.name + "! We got your " + order.flavor + " order!";
+
+      document.getElementById("imageHolder").innerHTML =
+        makeFlavorImage(order.flavor, order.container);
+
+      document.getElementById("dName").textContent = order.name;
+      document.getElementById("dFlavor").textContent = order.flavor;
+      document.getElementById("dContainer").textContent = order.container;
+      document.getElementById("dToppings").textContent =
+        order.toppings.length > 0 ? order.toppings.join(", ") : "None";
+      document.getElementById("dInstructions").textContent = order.instructions || "None";
+      document.getElementById("dTime").textContent = order.orderedAt;
+      document.getElementById("details").hidden = false;
+    }
+
+    // Print button
+    document.getElementById("printBtn").addEventListener("click", function () {
+      window.print();
+    });
+  </script>
+</body>
+</html>
