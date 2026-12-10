@@ -10,6 +10,7 @@ A simple website for keeping track of movies you want to watch. You can browse a
 - **Home (`index.html`)**: intro plus live stats (total, to watch, watched)
 - **Browse (`browse.html`)**: movie cards with search and genre filter
 - **My Watchlist (`watchlist.html`)**: add-a-movie form and the saved list
+- https://rub1zz.github.io/Web-Dev/movie-watchlist/watchlist.html
 
 ## How course concepts are demonstrated
 
