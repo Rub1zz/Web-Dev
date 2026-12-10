@@ -1,0 +1,343 @@
+/* ===== Colors for light mode (default) ===== */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --accent: #c0392b;
+  --border: #dddddd;
+}
+
+/* ===== Colors for dark mode (added to <body> by JavaScript) ===== */
+body.dark {
+  --bg: #1b1b1f;
+  --surface: #2a2a30;
+  --text: #f1f1f1;
+  --muted: #aaaaaa;
+  --accent: #ff6b5b;
+  --border: #444444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ===== Header and navigation (Flexbox) ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background: var(--surface);
+  border-bottom: 3px solid var(--accent);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--accent);
+}
+
+/* ===== Main layout ===== */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+/* ===== Buttons ===== */
+button,
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+button:hover,
+.button:hover {
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+  transform: none;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* ===== Home page ===== */
+.hero {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.hero h2 {
+  font-size: 2rem;
+}
+
+.stats {
+  display: flex;
+  gap: 1rem;
+}
+
+.stats .card {
+  flex: 1;
+  text-align: center;
+}
+
+.stats h3 {
+  font-size: 2.5rem;
+  margin: 0;
+  color: var(--accent);
+}
+
+/* ===== Cards (used on home and browse pages) ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.2rem;
+}
+
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.grid .card {
+  flex: 1 1 200px; /* each card grows but is at least 200px wide */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--bg);
+  border-radius: 20px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ===== Search / filter bar ===== */
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1rem;
+}
+
+input,
+select {
+  padding: 0.5rem;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* ===== Watchlist page ===== */
+.two-column {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.two-column > section {
+  flex: 1;
+}
+
+.form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-section button {
+  margin-top: 1rem;
+}
+
+.error {
+  color: var(--accent);
+  font-size: 0.9rem;
+  min-height: 1.2rem;
+}
+
+input.invalid,
+select.invalid {
+  border-color: var(--accent);
+}
+
+.message {
+  font-weight: 600;
+  min-height: 1.5rem;
+}
+
+.watchlist {
+  list-style: none;
+  padding: 0;
+}
+
+.watchlist li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.watchlist li.watched .movie-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.watchlist .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ===== Bonus: animations ===== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Cards and list items slide in when JavaScript adds them */
+.card,
+.watchlist li {
+  animation: fadeUp 0.4s ease-out;
+}
+
+.grid .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.online-section {
+  margin-top: 3rem;
+}
+
+/* ===== Bonus: accessibility ===== */
+
+/* Skip link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Clear outline when moving around with the keyboard */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Turn off animations for people who ask for less motion in their settings */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ===== Responsive design: small screens ===== */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .stats,
+  .two-column {
+    flex-direction: column;
+  }
+
+  .stats .card,
+  .two-column > section {
+    width: 100%;
+  }
+
+  .watchlist li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

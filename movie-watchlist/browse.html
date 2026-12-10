@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Watchlist | Browse</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump straight past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>🎬 Movie Watchlist</h1>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="browse.html" class="active" aria-current="page">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <section>
+      <h2>Browse Movies</h2>
+
+      <!-- Search and filter controls -->
+      <div class="controls">
+        <label for="search">Search</label>
+        <input type="text" id="search" placeholder="Type a title...">
+
+        <label for="genre-filter">Genre</label>
+        <select id="genre-filter">
+          <option value="All">All</option>
+          <!-- More options are added by JavaScript -->
+        </select>
+      </div>
+
+      <p id="browse-message" class="message" aria-live="polite"></p>
+
+      <!-- Movie cards are added here by JavaScript -->
+      <div id="movie-grid" class="grid"></div>
+    </section>
+
+    <!-- Bonus: search a real online database (TVmaze API) -->
+    <section class="online-section">
+      <h2>Search TV Shows Online</h2>
+      <p>Results come live from the free <a href="https://www.tvmaze.com/api">TVmaze API</a>.</p>
+      <form id="online-form" class="controls">
+        <label for="online-search">Show title</label>
+        <input type="text" id="online-search" placeholder="e.g. Stranger Things">
+        <button type="submit">Search</button>
+      </form>
+      <p id="online-message" class="message" aria-live="polite"></p>
+      <div id="online-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Micheal Hudson · CS1080 Final Project</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/browse.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>

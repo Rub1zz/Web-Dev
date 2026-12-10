@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Watchlist | My Watchlist</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump straight past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>🎬 Movie Watchlist</h1>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html" class="active" aria-current="page">My Watchlist</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main id="main" class="two-column">
+    <!-- Form to add your own movie -->
+    <section class="form-section">
+      <h2>Add a Movie</h2>
+      <form id="add-form" novalidate>
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" aria-describedby="title-error">
+        <span class="error" id="title-error" role="alert"></span>
+
+        <label for="year">Year</label>
+        <input type="number" id="year" name="year" aria-describedby="year-error">
+        <span class="error" id="year-error" role="alert"></span>
+
+        <label for="genre">Genre</label>
+        <select id="genre" name="genre" aria-describedby="genre-error">
+          <option value="">-- Pick a genre --</option>
+          <option>Action</option>
+          <option>Animation</option>
+          <option>Comedy</option>
+          <option>Drama</option>
+          <option>Horror</option>
+          <option>Romance</option>
+          <option>Sci-Fi</option>
+          <option>Thriller</option>
+          <option>War</option>
+          <option>Other</option>
+        </select>
+        <span class="error" id="genre-error" role="alert"></span>
+
+        <button type="submit">Add to watchlist</button>
+        <p id="form-message" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- The saved watchlist -->
+    <section>
+      <h2>My Watchlist</h2>
+      <p id="list-count"></p>
+      <ul id="watchlist" class="watchlist"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Micheal Hudson · CS1080 Final Project</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/watchlist.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Watchlist | Home</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Lets keyboard users jump straight past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header>
+    <h1>🎬 Movie Watchlist</h1>
+    <nav aria-label="Main navigation">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+    </nav>
+    <button id="theme-toggle" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h2>Never forget a movie you wanted to see</h2>
+      <p>Browse some popular movies, add the ones you like to your watchlist,
+        or add your own. Your list is saved in your browser, so it will still
+        be here next time.</p>
+      <a class="button" href="browse.html">Browse movies</a>
+    </section>
+
+    <section class="stats" aria-label="Watchlist stats">
+      <article class="card">
+        <h3 id="stat-total">0</h3>
+        <p>Movies on your list</p>
+      </article>
+      <article class="card">
+        <h3 id="stat-towatch">0</h3>
+        <p>Still to watch</p>
+      </article>
+      <article class="card">
+        <h3 id="stat-watched">0</h3>
+        <p>Watched</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Micheal Hudson · CS1080 Final Project</p>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
